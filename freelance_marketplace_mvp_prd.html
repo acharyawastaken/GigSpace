@@ -1,0 +1,307 @@
+
+<style>
+*{box-sizing:border-box}
+.doc{padding:1rem 0 2rem;font-family:var(--font-sans)}
+.tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{padding:7px 16px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);font-size:13px;cursor:pointer;transition:all .15s}
+.tab.on{background:var(--color-background-primary);border-color:var(--color-border-primary);color:var(--color-text-primary);font-weight:500}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.lbl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-tertiary);margin:0 0 8px}
+.sec-head{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-tertiary);margin:1.25rem 0 8px;padding-bottom:5px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.hero-title{font-size:22px;font-weight:500;color:var(--color-text-primary);margin:0 0 6px}
+.hero-sub{font-size:14px;color:var(--color-text-secondary);margin:0 0 14px;line-height:1.6}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 9px;border-radius:99px}
+.b-blue{background:#EEEDFE;color:#3C3489}
+.b-green{background:#E1F5EE;color:#085041}
+.b-amber{background:#FAEEDA;color:#633806}
+.b-red{background:#FAECE7;color:#712B13}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:1rem}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1rem}
+.mini{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.mini-t{font-size:12px;font-weight:500;color:var(--color-text-primary);margin:0 0 4px}
+.mini-b{font-size:12px;color:var(--color-text-secondary);margin:0;line-height:1.6}
+.feat-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.feat-row:last-child{border-bottom:none}
+.feat-num{min-width:24px;height:24px;border-radius:50%;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.feat-t{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0 0 2px}
+.feat-d{font-size:12px;color:var(--color-text-secondary);margin:0;line-height:1.5}
+.scope-row{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.scope-row:last-child{border-bottom:none}
+.scope-icon{font-size:15px;margin-top:1px;flex-shrink:0}
+.scope-t{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.scope-t strong{color:var(--color-text-primary);font-weight:500}
+.tag{display:inline-flex;font-size:11px;padding:3px 8px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);margin:2px}
+.story-row{padding:8px 12px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);margin-bottom:6px;font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.story-row strong{color:var(--color-text-primary);font-weight:500}
+.flow-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0}
+.flow-num{min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.flow-t{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0 0 2px}
+.flow-d{font-size:12px;color:var(--color-text-secondary);margin:0;line-height:1.5}
+.screen-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;margin-bottom:8px}
+.screen-t{font-size:12px;font-weight:500;color:var(--color-text-primary);margin:0 0 5px}
+.screen-items{margin:0;padding-left:16px;font-size:12px;color:var(--color-text-secondary);line-height:1.8}
+.week-card{border-left:2.5px solid #7F77DD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;background:var(--color-background-secondary);padding:10px 14px;margin-bottom:8px}
+.week-t{font-size:12px;font-weight:500;color:var(--color-text-primary);margin:0 0 4px}
+.week-d{font-size:12px;color:var(--color-text-secondary);margin:0;line-height:1.6}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.metric-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;text-align:center}
+.metric-val{font-size:20px;font-weight:600;color:var(--color-text-primary);display:block;margin-bottom:2px}
+.metric-lbl{font-size:11px;color:var(--color-text-tertiary)}
+.ask-btn{font-size:12px;cursor:pointer;padding:6px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);margin:4px 4px 0 0}
+.ask-btn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+</style>
+
+<div class="doc">
+<div class="tabs">
+  <button class="tab on" onclick="sw('prd',this)">📋 PRD</button>
+  <button class="tab" onclick="sw('mvp',this)">🚀 MVP</button>
+  <button class="tab" onclick="sw('screens',this)">📱 Screens</button>
+  <button class="tab" onclick="sw('money',this)">💰 Monetisation</button>
+</div>
+
+<!-- PRD ─────────────────────────────────────────── -->
+<div id="prd" class="panel on">
+
+  <div class="card">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <span class="badge b-blue">Android / React Native</span>
+      <span class="badge b-amber">6–8 weeks to MVP</span>
+      <span class="badge b-green">Commission SaaS</span>
+    </div>
+    <p class="hero-title">GigSpace — Freelance Marketplace App</p>
+    <p class="hero-sub">A mobile-first freelance marketplace where clients post gigs and freelancers bid, chat, and get paid — all inside one app. Targets the massive underserved market of Indian college students and local service freelancers who find Fiverr too global and Internshala too corporate.</p>
+    <div style="border-left:2.5px solid #7F77DD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;background:var(--color-background-secondary);padding:10px 14px;font-size:13px;color:var(--color-text-primary);line-height:1.6">
+      <strong>Problem:</strong> Indian college freelancers have real skills (design, dev, video editing, content writing) but no local, rupee-native, mobile-first platform to find clients. Fiverr is USD and web-only. Internshala is internships, not gigs. WhatsApp groups are chaos.
+    </div>
+  </div>
+
+  <div class="sec-head">Target users</div>
+  <div class="row3">
+    <div class="mini">
+      <p class="mini-t">🎓 College freelancers</p>
+      <p class="mini-b">Design, dev, content, video — looking for paid gigs between classes. Currently relies on word-of-mouth and Instagram DMs.</p>
+    </div>
+    <div class="mini">
+      <p class="mini-t">🏪 Local small businesses</p>
+      <p class="mini-b">Kirana stores, salons, coaching centres needing logos, social posts, websites. Budget: ₹500–₹5,000 per task.</p>
+    </div>
+    <div class="mini">
+      <p class="mini-t">🚀 Early-stage startups</p>
+      <p class="mini-b">Need quick freelance work (MVP design, copy, QA) without onboarding a full-time employee.</p>
+    </div>
+  </div>
+
+  <div class="sec-head">User stories — must have</div>
+  <div class="story-row"><strong>Freelancer:</strong> I can create a profile with skills, portfolio links, and hourly rate so clients can evaluate me before messaging.</div>
+  <div class="story-row"><strong>Client:</strong> I can post a gig with title, description, budget, and deadline so freelancers know exactly what I need.</div>
+  <div class="story-row"><strong>Freelancer:</strong> I can browse open gigs filtered by category and submit a bid with a proposed price and message.</div>
+  <div class="story-row"><strong>Client:</strong> I can view all bids on my gig, compare profiles, and accept one to start the project.</div>
+  <div class="story-row"><strong>Both:</strong> Once a bid is accepted I can chat with the other party in real-time inside the app.</div>
+  <div class="story-row"><strong>Client:</strong> I can make a payment via UPI / card when accepting a bid — held in escrow until I mark the work complete.</div>
+  <div class="story-row"><strong>Freelancer:</strong> Once the client marks complete, payment is released to my account minus platform commission.</div>
+  <div class="story-row"><strong>Both:</strong> I receive push notifications for new bids, messages, bid accepted, and payment events.</div>
+  <div class="story-row"><strong>Both:</strong> After project completion I can leave a rating and review for the other party.</div>
+
+  <div class="sec-head">Functional requirements</div>
+  <div class="card" style="padding:0.75rem 1rem">
+    <div class="feat-row">
+      <div class="feat-num">1</div>
+      <div><p class="feat-t">Auth — phone OTP</p><p class="feat-d">Firebase Phone Auth. No email/password friction. Users pick role: Freelancer or Client (switchable later). JWT stored in secure storage.</p></div>
+    </div>
+    <div class="feat-row">
+      <div class="feat-num">2</div>
+      <div><p class="feat-t">Gig listings</p><p class="feat-d">Clients post gigs: title, description (max 500 chars), category (10 predefined), budget (₹ range), deadline. Freelancers see paginated list with search + category filter.</p></div>
+    </div>
+    <div class="feat-row">
+      <div class="feat-num">3</div>
+      <div><p class="feat-t">Bidding system</p><p class="feat-d">Freelancer submits bid: proposed price, cover note (max 300 chars), estimated delivery days. Client sees all bids on their gig. One bid per freelancer per gig. Client accepts one bid → gig locks.</p></div>
+    </div>
+    <div class="feat-row">
+      <div class="feat-num">4</div>
+      <div><p class="feat-t">In-app chat</p><p class="feat-d">Real-time messaging via WebSocket (FastAPI + Socket.io). Only unlocked between client and the accepted freelancer. Support text messages and image attachments. Message read receipts.</p></div>
+    </div>
+    <div class="feat-row">
+      <div class="feat-num">5</div>
+      <div><p class="feat-t">Payments + escrow</p><p class="feat-d">Razorpay integration (UPI, card, netbanking). Client pays when accepting bid → held in escrow (Razorpay Route). On "Mark Complete" by client → payout to freelancer minus 10% platform fee.</p></div>
+    </div>
+    <div class="feat-row">
+      <div class="feat-num">6</div>
+      <div><p class="feat-t">Push notifications</p><p class="feat-d">Firebase Cloud Messaging: new bid received, bid accepted, new message, payment released. FCM token stored per user. Notification taps deep-link into the relevant screen.</p></div>
+    </div>
+    <div class="feat-row">
+      <div class="feat-num">7</div>
+      <div><p class="feat-t">Ratings & reviews</p><p class="feat-d">After "Complete" — both parties rate each other 1–5 stars + optional text review. Average rating shown on profiles. Cannot be edited after submission.</p></div>
+    </div>
+    <div class="feat-row">
+      <div class="feat-num">8</div>
+      <div><p class="feat-t">Profile pages</p><p class="feat-d">Freelancer: avatar, bio, skills tags, portfolio URL, rating, completed gig count, hourly rate. Client: avatar, name, company (optional), posted gig history, rating.</p></div>
+    </div>
+  </div>
+
+  <div class="sec-head">Non-functional requirements</div>
+  <div class="row2">
+    <div class="mini"><p class="mini-t">Performance</p><p class="mini-b">Gig list loads in &lt;2s on 4G. Chat messages deliver in &lt;500ms. App cold start &lt;3s.</p></div>
+    <div class="mini"><p class="mini-t">Security</p><p class="mini-b">JWT in EncryptedSharedPreferences. No plain-text secrets in APK. Razorpay keys server-side only.</p></div>
+    <div class="mini"><p class="mini-t">Offline</p><p class="mini-b">Gig list cached locally. Chat shows "No connection" banner. No silent failures.</p></div>
+    <div class="mini"><p class="mini-t">Scale</p><p class="mini-b">MVP targets 500 users. PostgreSQL + FastAPI can handle this on Render free tier easily.</p></div>
+  </div>
+
+  <div class="sec-head">Out of scope</div>
+  <div class="card" style="padding:0.75rem 1rem">
+    <div class="scope-row"><span class="scope-icon" style="color:var(--color-text-danger)">✕</span><p class="scope-t"><strong>Not in MVP:</strong> Dispute resolution, subscription tiers, video calls, file sharing beyond images, web app, iOS app, admin dashboard, referral system</p></div>
+    <div class="scope-row"><span class="scope-icon" style="color:var(--color-text-info)">→</span><p class="scope-t"><strong>v1.1 candidates:</strong> Dispute + refund flow, subscription for featured gig listings, iOS build, freelancer skill verification badges</p></div>
+  </div>
+</div>
+
+<!-- MVP ─────────────────────────────────────────── -->
+<div id="mvp" class="panel">
+
+  <div class="card">
+    <div class="lbl">The one demo that must work perfectly</div>
+    <div class="flow-step">
+      <div class="flow-num" style="background:#EEEDFE;color:#3C3489">1</div>
+      <div><p class="flow-t">Client signs up with phone OTP → posts a gig</p><p class="flow-d">"Need a logo for my chai shop. Budget ₹800. Deadline: 3 days."</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num" style="background:#EEEDFE;color:#3C3489">2</div>
+      <div><p class="flow-t">Freelancer sees the gig → submits a bid</p><p class="flow-d">"I'll do it for ₹700 in 2 days. Here's my Behance."</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num" style="background:#EEEDFE;color:#3C3489">3</div>
+      <div><p class="flow-t">Client gets push notification → accepts bid → pays ₹700 via UPI</p><p class="flow-d">Razorpay checkout opens inside app. Payment succeeds → escrow confirmed.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num" style="background:#EEEDFE;color:#3C3489">4</div>
+      <div><p class="flow-t">Chat unlocks → both parties coordinate</p><p class="flow-d">Freelancer sends logo image. Client reviews in chat.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num" style="background:#EEEDFE;color:#3C3489">5</div>
+      <div><p class="flow-t">Client taps "Mark Complete" → freelancer receives ₹630</p><p class="flow-d">₹70 platform fee deducted. Both leave ratings. Gig closed.</p></div>
+    </div>
+    <div style="margin-top:10px;padding:10px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:12px;color:var(--color-text-secondary)">If this 5-step demo works end-to-end — <strong style="color:var(--color-text-primary)">MVP is done.</strong></div>
+  </div>
+
+  <div class="sec-head">Feature checklist</div>
+  <div class="card" style="padding:0.75rem 1rem">
+    <div class="feat-row"><div class="feat-num">✓</div><div><p class="feat-t">Phone OTP auth (Firebase)</p><p class="feat-d">Role selection on first login. JWT persisted securely.</p></div></div>
+    <div class="feat-row"><div class="feat-num">✓</div><div><p class="feat-t">Post a gig (Client)</p><p class="feat-d">Form: title, description, category, budget range, deadline.</p></div></div>
+    <div class="feat-row"><div class="feat-num">✓</div><div><p class="feat-t">Browse + search gigs (Freelancer)</p><p class="feat-d">Paginated list, category filter, search by keyword.</p></div></div>
+    <div class="feat-row"><div class="feat-num">✓</div><div><p class="feat-t">Submit a bid</p><p class="feat-d">Price, cover note, delivery days. One per gig per user.</p></div></div>
+    <div class="feat-row"><div class="feat-num">✓</div><div><p class="feat-t">View + accept bids (Client)</p><p class="feat-d">List of bids with freelancer profile preview. Accept one.</p></div></div>
+    <div class="feat-row"><div class="feat-num">✓</div><div><p class="feat-t">Razorpay payment on bid accept</p><p class="feat-d">UPI / card. Success → escrow status set in DB.</p></div></div>
+    <div class="feat-row"><div class="feat-num">✓</div><div><p class="feat-t">Real-time chat (WebSocket)</p><p class="feat-d">Text + image. Only between accepted pair. Read receipts.</p></div></div>
+    <div class="feat-row"><div class="feat-num">✓</div><div><p class="feat-t">Mark Complete + payout</p><p class="feat-d">Client confirms → Razorpay Route releases to freelancer.</p></div></div>
+    <div class="feat-row"><div class="feat-num">✓</div><div><p class="feat-t">Push notifications (FCM)</p><p class="feat-d">Bid received, bid accepted, new message, payment done.</p></div></div>
+    <div class="feat-row"><div class="feat-num">✓</div><div><p class="feat-t">Ratings after completion</p><p class="feat-d">1–5 stars + text. Shown on profile.</p></div></div>
+    <div class="feat-row"><div class="feat-num">✓</div><div><p class="feat-t">Basic profiles</p><p class="feat-d">Avatar, bio, skills, rating, gig history.</p></div></div>
+  </div>
+
+  <div class="sec-head">Build order — 8 weeks</div>
+  <div class="week-card"><p class="week-t">Week 1 — FastAPI + PostgreSQL foundation</p><p class="week-d">User model, auth endpoints (Firebase token verify), gig CRUD, bid CRUD. All tested in Postman. No app yet.</p></div>
+  <div class="week-card"><p class="week-t">Week 2 — React Native setup + auth screens</p><p class="week-d">Expo project, React Navigation, Firebase Phone Auth screens, JWT storage. Login → Home confirmed working.</p></div>
+  <div class="week-card"><p class="week-t">Week 3 — Gig listing + post gig + bid screens</p><p class="week-d">Browse gigs screen, gig detail, post gig form, submit bid flow. All wired to real FastAPI endpoints.</p></div>
+  <div class="week-card"><p class="week-t">Week 4 — Bid management + Razorpay</p><p class="week-d">Client's bid list screen, accept bid flow, Razorpay SDK integration, payment success/fail handling, escrow status in DB.</p></div>
+  <div class="week-card"><p class="week-t">Week 5 — Real-time chat</p><p class="week-d">WebSocket server in FastAPI, Socket.io in React Native, chat screen, image picker + upload, read receipts.</p></div>
+  <div class="week-card"><p class="week-t">Week 6 — FCM push notifications + complete flow</p><p class="week-d">FCM token registration, notification triggers on bid/message/payment events, deep linking from notification tap.</p></div>
+  <div class="week-card"><p class="week-t">Week 7 — Profiles + ratings + polish</p><p class="week-d">Profile screens, rating submission, average calc, mark complete + payout trigger, error states, loading skeletons.</p></div>
+  <div class="week-card"><p class="week-t">Week 8 — Deploy + Play Store</p><p class="week-d">Backend on Render, APK signed, Play Store internal testing track, demo video recorded.</p></div>
+
+</div>
+
+<!-- SCREENS ─────────────────────────────────────── -->
+<div id="screens" class="panel">
+  <div class="sec-head">Screen map — all 14 screens</div>
+
+  <div class="row2">
+    <div>
+      <div class="sec-head" style="margin-top:0">Auth flow</div>
+      <div class="screen-card"><p class="screen-t">1 · Splash / Onboarding</p><ul class="screen-items"><li>3-slide value prop carousel</li><li>Get Started CTA</li></ul></div>
+      <div class="screen-card"><p class="screen-t">2 · Phone OTP</p><ul class="screen-items"><li>Phone number input</li><li>6-digit OTP verify</li><li>Role picker: Client / Freelancer</li></ul></div>
+      <div class="screen-card"><p class="screen-t">3 · Profile setup</p><ul class="screen-items"><li>Name, avatar upload</li><li>Skills tags (freelancer only)</li><li>Hourly rate (freelancer only)</li></ul></div>
+    </div>
+    <div>
+      <div class="sec-head" style="margin-top:0">Client flow</div>
+      <div class="screen-card"><p class="screen-t">4 · My Gigs (Client Home)</p><ul class="screen-items"><li>Active, completed, draft gigs</li><li>Post New Gig FAB</li></ul></div>
+      <div class="screen-card"><p class="screen-t">5 · Post a Gig</p><ul class="screen-items"><li>Title, description, category</li><li>Budget range slider</li><li>Deadline date picker</li></ul></div>
+      <div class="screen-card"><p class="screen-t">6 · View Bids</p><ul class="screen-items"><li>Bid cards with price + profile</li><li>Accept → triggers Razorpay</li><li>Decline with one tap</li></ul></div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div>
+      <div class="sec-head">Freelancer flow</div>
+      <div class="screen-card"><p class="screen-t">7 · Browse Gigs (Freelancer Home)</p><ul class="screen-items"><li>Search bar + category filter chips</li><li>Gig cards: title, budget, deadline, bids count</li><li>Pagination / infinite scroll</li></ul></div>
+      <div class="screen-card"><p class="screen-t">8 · Gig Detail</p><ul class="screen-items"><li>Full description, client profile</li><li>Submit Bid bottom sheet</li><li>Already bid? Shows your bid status</li></ul></div>
+      <div class="screen-card"><p class="screen-t">9 · My Bids</p><ul class="screen-items"><li>Pending, accepted, rejected bids</li><li>Status chips</li></ul></div>
+    </div>
+    <div>
+      <div class="sec-head">Shared screens</div>
+      <div class="screen-card"><p class="screen-t">10 · Chat</p><ul class="screen-items"><li>Message bubbles, timestamps</li><li>Image picker + upload</li><li>Read receipt ticks</li><li>"Mark Complete" button (client only)</li></ul></div>
+      <div class="screen-card"><p class="screen-t">11 · Notifications</p><ul class="screen-items"><li>Chronological notification list</li><li>Tap → deep link to relevant screen</li></ul></div>
+      <div class="screen-card"><p class="screen-t">12 · Profile (own + others)</p><ul class="screen-items"><li>Avatar, bio, rating stars</li><li>Skills chips</li><li>Completed gig history</li><li>Portfolio link button</li></ul></div>
+      <div class="screen-card"><p class="screen-t">13 · Rate &amp; Review</p><ul class="screen-items"><li>Star selector</li><li>Text review input</li><li>Submit — one-time only</li></ul></div>
+      <div class="screen-card"><p class="screen-t">14 · Razorpay Checkout</p><ul class="screen-items"><li>In-app Razorpay SDK sheet</li><li>UPI / card / netbanking</li><li>Success / fail callbacks</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- MONEY ─────────────────────────────────────── -->
+<div id="money" class="panel">
+
+  <div class="sec-head">Revenue model</div>
+  <div class="card">
+    <div class="feat-row">
+      <div class="feat-num" style="background:#E1F5EE;color:#085041">₹</div>
+      <div><p class="feat-t">10% commission on every completed transaction (primary)</p><p class="feat-d">Client pays full amount → Razorpay Route holds → on "Mark Complete", 90% to freelancer, 10% to your Razorpay account. Zero friction — happens automatically. This is the Play Store commission model.</p></div>
+    </div>
+    <div class="feat-row">
+      <div class="feat-num" style="background:#E1F5EE;color:#085041">₹</div>
+      <div><p class="feat-t">Featured gig listings — v1.1 (secondary)</p><p class="feat-d">Clients pay ₹99–₹199 to pin their gig to the top of listings for 7 days. Pure margin, no escrow needed.</p></div>
+    </div>
+    <div class="feat-row">
+      <div class="feat-num" style="background:#E1F5EE;color:#085041">₹</div>
+      <div><p class="feat-t">Freelancer Pro badge — v2 (tertiary)</p><p class="feat-d">₹199/month for a verified skill badge, priority placement in search, and unlimited bids (free tier: 5 bids/month).</p></div>
+    </div>
+  </div>
+
+  <div class="sec-head">Unit economics</div>
+  <div class="metric-grid">
+    <div class="metric-card"><span class="metric-val">₹700</span><span class="metric-lbl">avg gig value (estimate)</span></div>
+    <div class="metric-card"><span class="metric-val">₹70</span><span class="metric-lbl">platform revenue per gig</span></div>
+    <div class="metric-card"><span class="metric-val">100</span><span class="metric-lbl">gigs/month → ₹7,000 MRR</span></div>
+    <div class="metric-card"><span class="metric-val">500</span><span class="metric-lbl">gigs/month → ₹35,000 MRR</span></div>
+  </div>
+
+  <div class="sec-head">Razorpay Route — how escrow works</div>
+  <div class="card" style="padding:0.75rem 1rem">
+    <div class="flow-step"><div class="flow-num" style="background:#EEEDFE;color:#3C3489;font-size:11px">1</div><div><p class="flow-t">Client pays ₹700 via Razorpay</p><p class="flow-d">Money goes into Razorpay Route linked account — not directly to freelancer. DB sets escrow_status = "held".</p></div></div>
+    <div class="flow-step"><div class="flow-num" style="background:#EEEDFE;color:#3C3489;font-size:11px">2</div><div><p class="flow-t">Work happens via chat</p><p class="flow-d">Money stays held. Neither party can touch it.</p></div></div>
+    <div class="flow-step"><div class="flow-num" style="background:#EEEDFE;color:#3C3489;font-size:11px">3</div><div><p class="flow-t">Client taps "Mark Complete"</p><p class="flow-d">FastAPI calls Razorpay Route transfer API: ₹630 to freelancer's linked account, ₹70 stays in your account.</p></div></div>
+    <div class="flow-step"><div class="flow-num" style="background:#EEEDFE;color:#3C3489;font-size:11px">4</div><div><p class="flow-t">Freelancer gets payout</p><p class="flow-d">Razorpay settles to freelancer's bank account in T+2 days. Push notification confirms.</p></div></div>
+  </div>
+
+  <div class="sec-head">Tech stack</div>
+  <div class="row2">
+    <div class="mini"><p class="mini-t">Mobile</p><p class="mini-b"><span class="tag">React Native (Expo)</span><span class="tag">React Navigation</span><span class="tag">Socket.io client</span><span class="tag">Firebase Auth</span><span class="tag">FCM</span><span class="tag">Razorpay RN SDK</span></p></div>
+    <div class="mini"><p class="mini-t">Backend</p><p class="mini-b"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">WebSocket</span><span class="tag">Firebase Admin SDK</span><span class="tag">Razorpay Python SDK</span><span class="tag">Cloudinary (images)</span></p></div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem">
+    <button class="ask-btn" onclick="sendPrompt('Give me the full folder structure and database schema for the GigSpace freelance marketplace app')">Folder structure + DB schema ↗</button>
+    <button class="ask-btn" onclick="sendPrompt('Write the FastAPI backend for the GigSpace app — auth, gig CRUD, bid CRUD, and Razorpay escrow endpoints')">FastAPI backend code ↗</button>
+    <button class="ask-btn" onclick="sendPrompt('Write the React Native screens for GigSpace — Browse Gigs, Gig Detail, Submit Bid, and Chat screen')">React Native screens ↗</button>
+    <button class="ask-btn" onclick="sendPrompt('How do I integrate Razorpay Route for escrow payments in a React Native + FastAPI app?')">Razorpay escrow setup ↗</button>
+  </div>
+</div>
+
+</div>
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
