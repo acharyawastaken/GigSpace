@@ -1,0 +1,363 @@
+
+<style>
+*{box-sizing:border-box}
+.doc{padding:1rem 0 2rem;font-family:var(--font-sans)}
+.tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{padding:7px 16px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);font-size:13px;cursor:pointer;transition:all .15s}
+.tab.on{background:var(--color-background-primary);border-color:var(--color-border-primary);color:var(--color-text-primary);font-weight:500}
+.panel{display:none}.panel.on{display:block}
+.dev-header{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem}
+.dev-card{border-radius:var(--border-radius-lg);padding:14px 16px;border:0.5px solid var(--color-border-tertiary)}
+.dev-s{border-left:3px solid #7F77DD}
+.dev-p{border-left:3px solid #1D9E75}
+.dev-name{font-size:16px;font-weight:600;color:var(--color-text-primary);margin:0 0 2px}
+.dev-role{font-size:12px;color:var(--color-text-secondary);margin:0}
+.feat-block{margin-bottom:1rem}
+.feat-owner{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;padding:4px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;margin-bottom:8px}
+.feat-s{background:#EEEDFE;color:#3C3489}
+.feat-p{background:#E1F5EE;color:#085041}
+.feat-shared{background:#FAEEDA;color:#633806}
+.feat-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:8px;background:var(--color-background-primary)}
+.feat-card.s-card{border-left:3px solid #7F77DD}
+.feat-card.p-card{border-left:3px solid #1D9E75}
+.feat-card.shared-card{border-left:3px solid #EF9F27}
+.feat-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0 0 4px}
+.feat-desc{font-size:12px;color:var(--color-text-secondary);margin:0 0 6px;line-height:1.5}
+.file-list{margin:0;padding-left:16px;font-size:11px;color:var(--color-text-tertiary);font-family:var(--font-mono);line-height:1.9}
+.badge{display:inline-flex;font-size:11px;font-weight:500;padding:3px 8px;border-radius:99px}
+.b-blue{background:#EEEDFE;color:#3C3489}
+.b-green{background:#E1F5EE;color:#085041}
+.b-amber{background:#FAEEDA;color:#633806}
+.week-row{display:grid;grid-template-columns:60px 1fr 1fr;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:start}
+.week-row:last-child{border-bottom:none}
+.week-label{font-size:11px;font-weight:500;color:var(--color-text-tertiary);padding-top:2px}
+.week-cell{padding:8px 10px;border-radius:var(--border-radius-md);font-size:12px;line-height:1.5}
+.wc-s{background:#EEEDFE;color:#3C3489}
+.wc-p{background:#E1F5EE;color:#085041}
+.week-title{font-weight:500;margin-bottom:2px}
+.rule-row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.rule-row:last-child{border-bottom:none}
+.rule-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.rule-t{color:var(--color-text-secondary);line-height:1.5}
+.rule-t strong{color:var(--color-text-primary)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center}
+.stat-val{font-size:20px;font-weight:600;color:var(--color-text-primary);display:block}
+.stat-lbl{font-size:11px;color:var(--color-text-tertiary)}
+.pr-row{padding:8px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin-bottom:6px;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.pr-row strong{color:var(--color-text-primary)}
+.ask-btn{font-size:12px;cursor:pointer;padding:6px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);margin:4px 4px 0 0}
+.ask-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<div class="doc">
+<div class="tabs">
+  <button class="tab on" onclick="sw('overview',this)">👥 Overview</button>
+  <button class="tab" onclick="sw('sameera',this)">🟣 Sameera</button>
+  <button class="tab" onclick="sw('pranav',this)">🟢 Pranav</button>
+  <button class="tab" onclick="sw('timeline',this)">📅 Timeline</button>
+  <button class="tab" onclick="sw('rules',this)">📐 Git Rules</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="overview" class="panel on">
+  <div class="dev-header">
+    <div class="dev-card dev-s">
+      <p class="dev-name">Sameera</p>
+      <p class="dev-role">Auth · Gig system · Payments + Escrow · Backend infra</p>
+    </div>
+    <div class="dev-card dev-p">
+      <p class="dev-name">Pranav</p>
+      <p class="dev-role">Chat · Notifications · Profiles + Ratings · Frontend infra</p>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><span class="stat-val">14</span><span class="stat-lbl">total screens</span></div>
+    <div class="stat-card"><span class="stat-val">7</span><span class="stat-lbl">screens each</span></div>
+    <div class="stat-card"><span class="stat-val">4</span><span class="stat-lbl">features each</span></div>
+    <div class="stat-card"><span class="stat-val">8</span><span class="stat-lbl">weeks, parallel</span></div>
+  </div>
+
+  <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-tertiary);margin:0 0 10px">Feature split at a glance</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.25rem">
+    <div>
+      <div style="font-size:11px;font-weight:500;color:#3C3489;margin-bottom:6px;display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#7F77DD;display:inline-block"></span> Sameera owns</div>
+      <div class="pr-row"><strong>F1</strong> — Phone OTP auth + role selection</div>
+      <div class="pr-row"><strong>F2</strong> — Post gig + browse gigs + gig detail</div>
+      <div class="pr-row"><strong>F3</strong> — Bidding system (submit, view, accept)</div>
+      <div class="pr-row"><strong>F4</strong> — Razorpay payments + escrow + mark complete</div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:500;color:#085041;margin-bottom:6px;display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#1D9E75;display:inline-block"></span> Pranav owns</div>
+      <div class="pr-row"><strong>F5</strong> — Real-time chat (WebSocket + images)</div>
+      <div class="pr-row"><strong>F6</strong> — Push notifications (FCM + deep linking)</div>
+      <div class="pr-row"><strong>F7</strong> — Profiles (own + public view)</div>
+      <div class="pr-row"><strong>F8</strong> — Ratings + reviews system</div>
+    </div>
+  </div>
+
+  <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-tertiary);margin:0 0 8px">Shared responsibilities</div>
+  <div class="pr-row"><strong>Both:</strong> Expo project setup + React Navigation scaffold (Week 1, pair program this together)</div>
+  <div class="pr-row"><strong>Both:</strong> FastAPI main.py + PostgreSQL schema design (Week 1, pair program this together)</div>
+  <div class="pr-row"><strong>Both:</strong> Code review each other's PRs before merging to main</div>
+  <div class="pr-row"><strong>Both:</strong> README, deployment (Render + Vercel), Play Store submission (Week 8)</div>
+</div>
+
+<!-- SAMEERA -->
+<div id="sameera" class="panel">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem">
+    <div style="width:36px;height:36px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:#3C3489">S</div>
+    <div><p style="margin:0;font-size:16px;font-weight:600;color:var(--color-text-primary)">Sameera</p><p style="margin:0;font-size:12px;color:var(--color-text-secondary)">Auth · Gig system · Bidding · Payments</p></div>
+  </div>
+
+  <div class="feat-card s-card">
+    <div class="feat-owner feat-s">F1 — Auth</div>
+    <p class="feat-title">Phone OTP + role selection + JWT</p>
+    <p class="feat-desc">Firebase Phone Auth, role picker (Client / Freelancer), profile setup screen, JWT stored in EncryptedSharedPreferences. Backend: POST /auth/verify, POST /auth/profile.</p>
+    <div style="font-size:10px;font-weight:500;color:var(--color-text-tertiary);margin:6px 0 3px">Files you own</div>
+    <ul class="file-list">
+      <li>backend/routers/auth.py</li>
+      <li>backend/services/auth_service.py</li>
+      <li>backend/models/user.py</li>
+      <li>app/screens/SplashScreen.jsx</li>
+      <li>app/screens/OTPScreen.jsx</li>
+      <li>app/screens/RolePickerScreen.jsx</li>
+      <li>app/screens/ProfileSetupScreen.jsx</li>
+      <li>app/hooks/useAuth.js</li>
+    </ul>
+  </div>
+
+  <div class="feat-card s-card">
+    <div class="feat-owner feat-s">F2 — Gig System</div>
+    <p class="feat-title">Post gig + browse gigs + gig detail</p>
+    <p class="feat-desc">Client posts gigs (form: title, desc, category, budget, deadline). Freelancer browses paginated list with search + category filter chips. Gig detail screen. Backend: full CRUD on /gigs.</p>
+    <div style="font-size:10px;font-weight:500;color:var(--color-text-tertiary);margin:6px 0 3px">Files you own</div>
+    <ul class="file-list">
+      <li>backend/routers/gigs.py</li>
+      <li>backend/services/gig_service.py</li>
+      <li>backend/models/gig.py</li>
+      <li>app/screens/BrowseGigsScreen.jsx</li>
+      <li>app/screens/GigDetailScreen.jsx</li>
+      <li>app/screens/PostGigScreen.jsx</li>
+      <li>app/screens/MyGigsScreen.jsx</li>
+      <li>app/hooks/useGigs.js</li>
+      <li>app/api/gigsApi.js</li>
+    </ul>
+  </div>
+
+  <div class="feat-card s-card">
+    <div class="feat-owner feat-s">F3 — Bidding</div>
+    <p class="feat-title">Submit bid + view bids + accept/decline</p>
+    <p class="feat-desc">Freelancer submits bid (price, cover note, delivery days) on gig detail screen. Client sees bid list per gig, views freelancer profile preview, accepts one bid → gig locks. Backend: /bids CRUD.</p>
+    <div style="font-size:10px;font-weight:500;color:var(--color-text-tertiary);margin:6px 0 3px">Files you own</div>
+    <ul class="file-list">
+      <li>backend/routers/bids.py</li>
+      <li>backend/services/bid_service.py</li>
+      <li>backend/models/bid.py</li>
+      <li>app/screens/ViewBidsScreen.jsx</li>
+      <li>app/screens/MyBidsScreen.jsx</li>
+      <li>app/components/BidCard.jsx</li>
+      <li>app/components/SubmitBidSheet.jsx</li>
+      <li>app/hooks/useBids.js</li>
+      <li>app/api/bidsApi.js</li>
+    </ul>
+  </div>
+
+  <div class="feat-card s-card">
+    <div class="feat-owner feat-s">F4 — Payments + Escrow</div>
+    <p class="feat-title">Razorpay checkout + escrow + mark complete + payout</p>
+    <p class="feat-desc">Razorpay RN SDK on accept bid → escrow_status="held" in DB. Mark Complete triggers Razorpay Route transfer: 90% freelancer, 10% platform. Backend: /payments/create-order, /payments/webhook, /payments/release.</p>
+    <div style="font-size:10px;font-weight:500;color:var(--color-text-tertiary);margin:6px 0 3px">Files you own</div>
+    <ul class="file-list">
+      <li>backend/routers/payments.py</li>
+      <li>backend/services/payment_service.py</li>
+      <li>backend/models/payment.py</li>
+      <li>app/screens/RazorpayCheckoutScreen.jsx</li>
+      <li>app/components/MarkCompleteButton.jsx</li>
+      <li>app/hooks/usePayment.js</li>
+      <li>app/api/paymentsApi.js</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PRANAV -->
+<div id="pranav" class="panel">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem">
+    <div style="width:36px;height:36px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:#085041">P</div>
+    <div><p style="margin:0;font-size:16px;font-weight:600;color:var(--color-text-primary)">Pranav</p><p style="margin:0;font-size:12px;color:var(--color-text-secondary)">Chat · Notifications · Profiles · Ratings</p></div>
+  </div>
+
+  <div class="feat-card p-card">
+    <div class="feat-owner feat-p">F5 — Real-time Chat</div>
+    <p class="feat-title">WebSocket chat + image attachments + read receipts</p>
+    <p class="feat-desc">Socket.io server in FastAPI, Socket.io client in RN. Chat screen unlocks only for accepted bid pair. Text messages + image picker (Cloudinary upload). Read receipt ticks. Message history from DB on open. Backend: WebSocket /ws/chat/{room_id}, GET /messages/{room_id}.</p>
+    <div style="font-size:10px;font-weight:500;color:var(--color-text-tertiary);margin:6px 0 3px">Files you own</div>
+    <ul class="file-list">
+      <li>backend/routers/chat.py</li>
+      <li>backend/services/chat_service.py</li>
+      <li>backend/models/message.py</li>
+      <li>backend/websocket_manager.py</li>
+      <li>app/screens/ChatScreen.jsx</li>
+      <li>app/components/MessageBubble.jsx</li>
+      <li>app/components/ImagePickerButton.jsx</li>
+      <li>app/hooks/useChat.js</li>
+      <li>app/api/chatApi.js</li>
+    </ul>
+  </div>
+
+  <div class="feat-card p-card">
+    <div class="feat-owner feat-p">F6 — Push Notifications</div>
+    <p class="feat-title">FCM token registration + notification triggers + deep linking</p>
+    <p class="feat-desc">Firebase Cloud Messaging — register FCM token on login, store per user in DB. Notification triggers: new bid, bid accepted, new message, payment released. Tap on notification deep-links to correct screen via React Navigation linking config. Backend: POST /notifications/send (internal helper).</p>
+    <div style="font-size:10px;font-weight:500;color:var(--color-text-tertiary);margin:6px 0 3px">Files you own</div>
+    <ul class="file-list">
+      <li>backend/services/notification_service.py</li>
+      <li>backend/models/fcm_token.py</li>
+      <li>app/screens/NotificationsScreen.jsx</li>
+      <li>app/components/NotificationItem.jsx</li>
+      <li>app/hooks/useNotifications.js</li>
+      <li>app/utils/deepLinking.js</li>
+      <li>app/api/notificationsApi.js</li>
+    </ul>
+  </div>
+
+  <div class="feat-card p-card">
+    <div class="feat-owner feat-p">F7 — Profiles</div>
+    <p class="feat-title">Own profile + public profile view + profile edit</p>
+    <p class="feat-desc">Freelancer profile: avatar (Cloudinary), bio, skills chips, hourly rate, portfolio link, rating, completed gig count. Client profile: name, company, posted gig history, rating. Public view accessible from bid cards and gig listings. Backend: GET /users/{id}, PUT /users/me.</p>
+    <div style="font-size:10px;font-weight:500;color:var(--color-text-tertiary);margin:6px 0 3px">Files you own</div>
+    <ul class="file-list">
+      <li>backend/routers/users.py</li>
+      <li>backend/services/user_service.py</li>
+      <li>app/screens/MyProfileScreen.jsx</li>
+      <li>app/screens/PublicProfileScreen.jsx</li>
+      <li>app/screens/EditProfileScreen.jsx</li>
+      <li>app/components/SkillChip.jsx</li>
+      <li>app/components/RatingStars.jsx</li>
+      <li>app/hooks/useProfile.js</li>
+      <li>app/api/usersApi.js</li>
+    </ul>
+  </div>
+
+  <div class="feat-card p-card">
+    <div class="feat-owner feat-p">F8 — Ratings + Reviews</div>
+    <p class="feat-title">Post-completion ratings + review display</p>
+    <p class="feat-desc">After "Mark Complete", both users get prompted to rate each other (1–5 stars + text). One-time submission — cannot edit. Average rating computed and stored on user model. Reviews visible on public profile. Backend: POST /ratings, GET /ratings/user/{id}.</p>
+    <div style="font-size:10px;font-weight:500;color:var(--color-text-tertiary);margin:6px 0 3px">Files you own</div>
+    <ul class="file-list">
+      <li>backend/routers/ratings.py</li>
+      <li>backend/services/rating_service.py</li>
+      <li>backend/models/rating.py</li>
+      <li>app/screens/RateReviewScreen.jsx</li>
+      <li>app/components/ReviewCard.jsx</li>
+      <li>app/hooks/useRatings.js</li>
+      <li>app/api/ratingsApi.js</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div id="timeline" class="panel">
+  <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-tertiary);margin:0 0 10px">8-week parallel schedule</div>
+
+  <div style="display:grid;grid-template-columns:60px 1fr 1fr;gap:6px;margin-bottom:6px;padding:0 0 6px;border-bottom:0.5px solid var(--color-border-tertiary)">
+    <div style="font-size:10px;color:var(--color-text-tertiary)">Week</div>
+    <div style="font-size:11px;font-weight:500;color:#3C3489">🟣 Sameera</div>
+    <div style="font-size:11px;font-weight:500;color:#085041">🟢 Pranav</div>
+  </div>
+
+  <div class="week-row">
+    <div class="week-label">W1</div>
+    <div class="week-cell wc-s"><div class="week-title">Shared kickoff</div>Pair program: Expo setup, React Navigation, FastAPI scaffold, PostgreSQL schema for ALL models together</div>
+    <div class="week-cell wc-p"><div class="week-title">Shared kickoff</div>Same session — both commit to main together. This is the only week with no separation.</div>
+  </div>
+  <div class="week-row">
+    <div class="week-label">W2</div>
+    <div class="week-cell wc-s"><div class="week-title">F1 — Auth</div>Firebase Phone OTP backend + frontend. OTP → role picker → profile setup → JWT stored. Fully working auth flow.</div>
+    <div class="week-cell wc-p"><div class="week-title">F7 — Profiles</div>GET/PUT user endpoints + My Profile screen + Edit Profile. Cloudinary avatar upload working.</div>
+  </div>
+  <div class="week-row">
+    <div class="week-label">W3</div>
+    <div class="week-cell wc-s"><div class="week-title">F2 — Gig system</div>POST/GET/DELETE /gigs endpoints + Browse Gigs screen + Post Gig form + Gig Detail screen.</div>
+    <div class="week-cell wc-p"><div class="week-title">F8 — Ratings</div>POST /ratings + GET /ratings/user + Rate & Review screen + ReviewCard component + avg rating on user model.</div>
+  </div>
+  <div class="week-row">
+    <div class="week-label">W4</div>
+    <div class="week-cell wc-s"><div class="week-title">F3 — Bidding</div>POST/GET /bids + submit bid sheet + View Bids screen + accept/decline flow + gig locks on accept.</div>
+    <div class="week-cell wc-p"><div class="week-title">F5 — Chat (backend)</div>WebSocket server + websocket_manager.py + message model + GET /messages/{room_id}. Test with Postman WebSocket client.</div>
+  </div>
+  <div class="week-row">
+    <div class="week-label">W5</div>
+    <div class="week-cell wc-s"><div class="week-title">F4 — Payments</div>Razorpay order creation + SDK in app + payment success handler + escrow_status in DB.</div>
+    <div class="week-cell wc-p"><div class="week-title">F5 — Chat (frontend)</div>ChatScreen + Socket.io RN client + MessageBubble + image picker + Cloudinary upload + read receipts.</div>
+  </div>
+  <div class="week-row">
+    <div class="week-label">W6</div>
+    <div class="week-cell wc-s"><div class="week-title">F4 — Escrow + payout</div>Razorpay Route transfer on Mark Complete + POST /payments/release endpoint + payout to freelancer bank.</div>
+    <div class="week-cell wc-p"><div class="week-title">F6 — Notifications</div>FCM token registration + notification_service.py + trigger hooks in bid/message/payment routes + NotificationsScreen.</div>
+  </div>
+  <div class="week-row">
+    <div class="week-label">W7</div>
+    <div class="week-cell wc-s"><div class="week-title">Integration + bug fixes</div>Full demo flow test. Fix edge cases in bid → payment → complete chain. Help Pranav integrate FCM triggers into your routes.</div>
+    <div class="week-cell wc-p"><div class="week-title">F6 — Deep linking</div>React Navigation linking config. Notification tap → correct screen. Public profile from bid cards wired up.</div>
+  </div>
+  <div class="week-row">
+    <div class="week-label">W8</div>
+    <div class="week-cell wc-s"><div class="week-title">Deploy + Play Store</div>Backend on Render. APK signed. Play Store internal track. Record demo video.</div>
+    <div class="week-cell wc-p"><div class="week-title">Polish + Play Store</div>Loading skeletons, error toasts, empty states. Help with Play Store listing — screenshots, description, icon.</div>
+  </div>
+</div>
+
+<!-- GIT RULES -->
+<div id="rules" class="panel">
+
+  <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-tertiary);margin:0 0 10px">Branch strategy</div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px;font-family:var(--font-mono);font-size:12px;color:var(--color-text-primary);margin-bottom:1rem;line-height:2">
+    main &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← production only. both approve PRs before merge.<br>
+    dev &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← integration branch. all features merge here first.<br>
+    sameera/auth &nbsp;← Sameera's feature branches<br>
+    sameera/gigs<br>
+    sameera/bids<br>
+    sameera/payments<br>
+    pranav/chat &nbsp;&nbsp;← Pranav's feature branches<br>
+    pranav/notifications<br>
+    pranav/profiles<br>
+    pranav/ratings
+  </div>
+
+  <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-tertiary);margin:0 0 10px">Rules both must follow</div>
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:0.75rem 1rem">
+    <div class="rule-row"><span class="rule-icon">🔀</span><p class="rule-t"><strong>Never push directly to main or dev.</strong> Always open a PR. The other person reviews and approves before merge.</p></div>
+    <div class="rule-row"><span class="rule-icon">📝</span><p class="rule-t"><strong>Commit message format:</strong> <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:3px;font-size:11px">feat(auth): add OTP verification screen</code> or <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:3px;font-size:11px">fix(chat): resolve read receipt double-tick bug</code></p></div>
+    <div class="rule-row"><span class="rule-icon">🗂️</span><p class="rule-t"><strong>Never touch the other person's files.</strong> If you need something from their feature (e.g. Sameera needs user_id from Pranav's profile schema), ask them to expose it — don't edit their files directly.</p></div>
+    <div class="rule-row"><span class="rule-icon">📌</span><p class="rule-t"><strong>Shared models live in backend/models/schemas.py.</strong> Agree on any new shared field in a 5-minute call before adding — no surprise schema changes.</p></div>
+    <div class="rule-row"><span class="rule-icon">🧪</span><p class="rule-t"><strong>Test your endpoints in Postman before raising a PR.</strong> Don't merge broken backend code — it blocks the other person's frontend work.</p></div>
+    <div class="rule-row"><span class="rule-icon">🏁</span><p class="rule-t"><strong>Feature branch → dev via PR every Friday.</strong> Don't let branches diverge for more than a week or you'll face merge conflict hell.</p></div>
+    <div class="rule-row"><span class="rule-icon">🌍</span><p class="rule-t"><strong>Environment variables go in .env.example immediately</strong> when you introduce a new one. Never hardcode. Never commit .env.</p></div>
+    <div class="rule-row"><span class="rule-icon">💬</span><p class="rule-t"><strong>Daily async standup in WhatsApp/Discord:</strong> "Done yesterday / Doing today / Blocked on anything." Keeps you in sync without calls.</p></div>
+  </div>
+
+  <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-tertiary);margin:1rem 0 8px">Interface contracts — agree on these in Week 1</div>
+  <div class="pr-row"><strong>Sameera → Pranav:</strong> When bid is accepted, POST /notifications/send with type="bid_accepted" and user_id. Pranav's notification service handles the FCM push from there.</div>
+  <div class="pr-row"><strong>Sameera → Pranav:</strong> When payment completes, call notification_service.send() with type="payment_released". Don't write FCM code yourself — import Pranav's service.</div>
+  <div class="pr-row"><strong>Pranav → Sameera:</strong> Chat room is unlocked based on accepted bid. Pranav's chat service calls GET /bids/{id}/status before opening WebSocket. Sameera owns that endpoint.</div>
+  <div class="pr-row"><strong>Pranav → Sameera:</strong> Rating is triggered after Sameera's "Mark Complete" fires. Sameera's endpoint should set gig_status="completed" — Pranav's rating screen reads that status to decide whether to show the prompt.</div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:1.25rem">
+    <button class="ask-btn" onclick="sendPrompt('Give me the full PostgreSQL database schema for the GigSpace freelance marketplace app with all tables and relationships')">Full DB schema ↗</button>
+    <button class="ask-btn" onclick="sendPrompt('Write the FastAPI backend for auth and gig CRUD for GigSpace')">Sameera: auth + gig code ↗</button>
+    <button class="ask-btn" onclick="sendPrompt('Write the FastAPI WebSocket chat server and React Native chat screen for GigSpace')">Pranav: chat code ↗</button>
+  </div>
+</div>
+</div>
+
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
