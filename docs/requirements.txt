@@ -1,0 +1,51 @@
+# GigSpace - full tech stack
+# Repo: https://github.com/acharyawastaken/GigSpace
+# This file covers the whole app, not just the Python backend.
+# The pip-installable backend packages are listed first and are what
+# a plain "pip install -r requirements.txt" will act on.
+# Mobile and infra dependencies are listed below for reference since
+# they live in package.json and platform dashboards, not pip.
+
+fastapi==0.111.0
+uvicorn[standard]
+sqlalchemy==2.0.30
+alembic
+pydantic==2.7.1
+asyncpg
+python-socketio
+firebase-admin
+razorpay
+cloudinary
+python-dotenv
+python-jose[cryptography]
+passlib
+python-multipart
+
+# Mobile client (Pranav and Sameera, shared repo, app/ directory)
+# installed via npm or yarn, not pip
+# react-native 0.74
+# expo sdk 51
+# @react-navigation/native v6 (owned by Pranav)
+# @tanstack/react-query
+# zustand
+# axios
+# expo-secure-store (owned by Sameera)
+# react-native-paper
+# expo-image-picker (owned by Pranav)
+# socket.io-client (owned by Pranav)
+# expo-notifications (owned by Pranav)
+# razorpay react native sdk (owned by Sameera)
+
+# Database
+# postgresql 16, hosted on Render managed Postgres
+
+# Infra and deploy, no package manager, dashboard or CLI managed
+# render.com - backend web service and managed postgres
+# eas build (expo) - cloud APK builds
+# google play console - internal testing track
+# github - version control, feature branch per owner, PRs into dev then main
+
+# Third party service accounts required, not pip packages
+# firebase project - phone auth and cloud messaging
+# razorpay account - payments and route escrow splits
+# cloudinary account - image hosting and CDN
