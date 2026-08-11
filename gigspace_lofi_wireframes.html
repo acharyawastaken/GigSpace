@@ -1,0 +1,414 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{font-family:var(--font-sans);padding:1rem 0 2rem}
+.tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{padding:6px 14px;border-radius:var(--radius);border:0.5px solid var(--border);background:var(--surface-1);color:var(--text-secondary);font-size:12px;cursor:pointer}
+.tab.on{background:var(--surface-2);border-color:var(--border-strong);color:var(--text-primary);font-weight:500}
+.panel{display:none}.panel.on{display:block}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.phone{background:var(--surface-2);border:1.5px solid var(--border-strong);border-radius:16px;overflow:hidden;font-size:11px}
+.screen-label{font-size:10px;font-weight:500;color:var(--text-secondary);text-align:center;padding:6px 0 4px;border-bottom:0.5px solid var(--border);background:var(--surface-1);text-transform:uppercase;letter-spacing:.05em}
+.screen{padding:10px 10px 12px;min-height:280px;display:flex;flex-direction:column;gap:8px}
+.status-bar{display:flex;justify-content:space-between;font-size:9px;color:var(--text-muted);margin-bottom:4px}
+.topbar{display:flex;align-items:center;gap:6px;padding:6px 0 8px;border-bottom:0.5px solid var(--border);margin-bottom:6px}
+.topbar-title{font-size:13px;font-weight:500;color:var(--text-primary)}
+.topbar-sub{font-size:10px;color:var(--text-secondary);margin-top:1px}
+.avatar{width:28px;height:28px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#3C3489;flex-shrink:0}
+.avatar.teal{background:#E1F5EE;color:#085041}
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:2px 7px;border-radius:99px;border:0.5px solid var(--border)}
+.chip.active{background:#E1F5EE;border-color:#9FE1CB;color:#085041}
+.chip.amber{background:#FAEEDA;border-color:#FAC775;color:#633806}
+.chip.purple{background:#EEEDFE;border-color:#CECBF6;color:#3C3489}
+.gig-card{border:0.5px solid var(--border);border-radius:8px;padding:8px;background:var(--surface-1)}
+.gig-title{font-size:11px;font-weight:500;color:var(--text-primary);margin-bottom:3px}
+.gig-meta{display:flex;gap:5px;align-items:center}
+.gig-budget{font-size:10px;color:#085041;font-weight:500}
+.gig-info{font-size:9px;color:var(--text-muted)}
+.cta-btn{border-radius:8px;border:0.5px solid var(--border-strong);padding:7px 10px;font-size:11px;font-weight:500;text-align:center;color:var(--text-primary);background:var(--surface-2);margin-top:auto}
+.cta-btn.primary{background:#3C3489;color:#EEEDFE;border-color:#3C3489}
+.cta-btn.teal{background:#085041;color:#E1F5EE;border-color:#085041}
+.bottom-nav{display:flex;justify-content:space-around;padding:7px 6px 4px;border-top:0.5px solid var(--border);background:var(--surface-1);margin:-0px -10px -12px}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8px;color:var(--text-muted)}
+.nav-item.on{color:#3C3489}
+.nav-item i{font-size:16px}
+.section-head{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:4px}
+.msg-bubble{padding:5px 8px;border-radius:8px;font-size:10px;line-height:1.4;max-width:80%}
+.msg-bubble.mine{background:#EEEDFE;color:#3C3489;align-self:flex-end;margin-left:auto}
+.msg-bubble.theirs{background:var(--surface-1);color:var(--text-primary);border:0.5px solid var(--border)}
+.msgs{display:flex;flex-direction:column;gap:5px;flex:1}
+.input-bar{display:flex;gap:6px;align-items:center;border-top:0.5px solid var(--border);padding-top:8px;margin-top:auto}
+.input-stub{flex:1;border:0.5px solid var(--border);border-radius:99px;padding:5px 10px;font-size:10px;color:var(--text-muted);background:var(--surface-1)}
+.divider-row{border-top:0.5px solid var(--border);margin:4px 0}
+.endpoint-section{margin-top:1.5rem}
+.endpoint-head{font-size:11px;font-weight:500;color:var(--text-primary);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.ep-card{border:0.5px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface-2)}
+.ep-route{font-family:var(--font-mono);font-size:11px;display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.method{font-size:9px;font-weight:500;padding:2px 6px;border-radius:4px}
+.GET{background:#E1F5EE;color:#085041}
+.POST{background:#EEEDFE;color:#3C3489}
+.DELETE{background:#FAECE7;color:#712B13}
+.PUT{background:#FAEEDA;color:#633806}
+.ep-desc{font-size:11px;color:var(--text-secondary);line-height:1.4;margin-bottom:5px}
+.ep-who{font-size:10px;color:var(--text-muted)}
+.flow-section{margin-top:1.5rem}
+.flow-label{font-size:11px;font-weight:500;color:var(--text-primary);margin-bottom:10px}
+.flow-steps{display:flex;flex-wrap:wrap;gap:0;align-items:stretch}
+.flow-step{display:flex;flex-direction:column;align-items:center;position:relative}
+.flow-box{background:var(--surface-2);border:0.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:11px;text-align:center;min-width:100px;max-width:120px}
+.flow-box.s{border-left:2.5px solid #7F77DD;border-radius:0 8px 8px 0}
+.flow-box.p{border-left:2.5px solid #1D9E75;border-radius:0 8px 8px 0}
+.flow-box.both{border-left:2.5px solid #EF9F27;border-radius:0 8px 8px 0}
+.flow-box .fb-title{font-weight:500;color:var(--text-primary);margin-bottom:2px}
+.flow-box .fb-ep{font-family:var(--font-mono);font-size:9px;color:var(--text-muted)}
+.flow-arrow{display:flex;align-items:center;padding:0 4px;color:var(--text-muted);font-size:14px;align-self:center}
+</style>
+
+<div class="root">
+<h2 class="sr-only">GigSpace app low-fidelity wireframes for all key screens with endpoint and workflow mapping</h2>
+
+<div class="tabs">
+  <button class="tab on" onclick="sw('frames',this)">📱 Wireframes</button>
+  <button class="tab" onclick="sw('endpoints',this)">⚙️ Endpoints</button>
+  <button class="tab" onclick="sw('workflow',this)">🔄 Workflow</button>
+</div>
+
+<!-- FRAMES -->
+<div id="frames" class="panel on">
+<div class="frames">
+
+  <!-- Browse Gigs (freelancer home) -->
+  <div class="phone">
+    <div class="screen-label">browse gigs — freelancer home</div>
+    <div class="screen">
+      <div class="status-bar"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true"></i> <i class="ti ti-battery-2" aria-hidden="true"></i></span></div>
+      <div class="topbar">
+        <div style="flex:1">
+          <div class="topbar-title">GigSpace</div>
+          <div class="topbar-sub">Find your next gig</div>
+        </div>
+        <div class="avatar teal">S</div>
+      </div>
+      <div style="border:0.5px solid var(--border);border-radius:99px;padding:5px 10px;font-size:10px;color:var(--text-muted);display:flex;align-items:center;gap:5px"><i class="ti ti-search" style="font-size:12px" aria-hidden="true"></i> Search gigs...</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <span class="chip active">All</span>
+        <span class="chip">Design</span>
+        <span class="chip">Dev</span>
+        <span class="chip">Content</span>
+        <span class="chip">Video</span>
+      </div>
+      <div class="gig-card">
+        <div class="gig-title">Logo for my cafe</div>
+        <div class="gig-meta"><span class="gig-budget">₹800–₹1,200</span><span class="gig-info">· 3 days · 4 bids</span></div>
+        <div class="gig-info" style="margin-top:3px">Design · Posted 2h ago</div>
+      </div>
+      <div class="gig-card">
+        <div class="gig-title">Social media posts (10 posts)</div>
+        <div class="gig-meta"><span class="gig-budget">₹500–₹700</span><span class="gig-info">· 5 days · 2 bids</span></div>
+        <div class="gig-info" style="margin-top:3px">Content · Posted 4h ago</div>
+      </div>
+      <div class="gig-card">
+        <div class="gig-title">React landing page</div>
+        <div class="gig-meta"><span class="gig-budget">₹2,500–₹4,000</span><span class="gig-info">· 7 days · 1 bid</span></div>
+        <div class="gig-info" style="margin-top:3px">Dev · Posted 6h ago</div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item on"><i class="ti ti-home" aria-hidden="true"></i>Home</div>
+        <div class="nav-item"><i class="ti ti-files" aria-hidden="true"></i>My bids</div>
+        <div class="nav-item"><i class="ti ti-message" aria-hidden="true"></i>Chat</div>
+        <div class="nav-item"><i class="ti ti-bell" aria-hidden="true"></i>Alerts</div>
+        <div class="nav-item"><i class="ti ti-user" aria-hidden="true"></i>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gig Detail -->
+  <div class="phone">
+    <div class="screen-label">gig detail + submit bid</div>
+    <div class="screen">
+      <div class="status-bar"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+      <div class="topbar">
+        <i class="ti ti-arrow-left" style="font-size:16px;color:var(--text-secondary)" aria-hidden="true"></i>
+        <div><div class="topbar-title">Gig detail</div></div>
+      </div>
+      <div style="font-size:13px;font-weight:500;color:var(--text-primary)">Logo for my cafe</div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div class="chip amber">Design</div>
+        <span style="font-size:10px;color:var(--text-muted)">Posted 2h ago</span>
+      </div>
+      <div style="font-size:10px;color:var(--text-secondary);line-height:1.5">Need a minimal logo for my chai cafe in Bangalore. Simple, modern, earthy tones. Must include a cup motif.</div>
+      <div class="divider-row"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <div style="font-size:10px;color:var(--text-muted)">Budget<br><span style="color:#085041;font-weight:500">₹800–₹1,200</span></div>
+        <div style="font-size:10px;color:var(--text-muted)">Deadline<br><span style="color:var(--text-primary);font-weight:500">3 days</span></div>
+      </div>
+      <div class="divider-row"></div>
+      <div style="font-size:10px;color:var(--text-muted);margin-bottom:2px">Client</div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <div class="avatar">R</div>
+        <div style="font-size:11px;font-weight:500;color:var(--text-primary)">Ravi Kumar <span style="color:var(--text-muted);font-weight:400">· ⭐ 4.8</span></div>
+      </div>
+      <div class="divider-row"></div>
+      <div class="section-head">Your bid</div>
+      <div style="border:0.5px solid var(--border);border-radius:8px;padding:7px;font-size:10px;color:var(--text-muted)">₹ Proposed price...</div>
+      <div style="border:0.5px solid var(--border);border-radius:8px;padding:7px;font-size:10px;color:var(--text-muted);min-height:40px">Cover note...</div>
+      <div class="cta-btn primary">Submit bid</div>
+    </div>
+  </div>
+
+  <!-- Client Home / My Gigs -->
+  <div class="phone">
+    <div class="screen-label">my gigs — client home</div>
+    <div class="screen">
+      <div class="status-bar"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+      <div class="topbar">
+        <div style="flex:1"><div class="topbar-title">My gigs</div></div>
+        <div class="avatar">R</div>
+      </div>
+      <div style="display:flex;gap:5px;margin-bottom:2px">
+        <span class="chip active">Active (2)</span>
+        <span class="chip">Completed</span>
+        <span class="chip">Drafts</span>
+      </div>
+      <div class="gig-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div class="gig-title">Logo for my cafe</div>
+          <span class="chip amber">4 bids</span>
+        </div>
+        <div class="gig-info" style="margin-top:3px">₹800–₹1,200 · Design · 3d left</div>
+      </div>
+      <div class="gig-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div class="gig-title">10 social media posts</div>
+          <span class="chip purple">In progress</span>
+        </div>
+        <div class="gig-info" style="margin-top:3px">₹600 · Content · Bid accepted</div>
+      </div>
+      <div style="border:0.5px dashed var(--border-strong);border-radius:8px;padding:10px;text-align:center;margin-top:4px">
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:5px">Post a new gig</div>
+        <div class="cta-btn teal" style="margin-top:0;padding:5px 10px">+ Post gig</div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item on"><i class="ti ti-home" aria-hidden="true"></i>Gigs</div>
+        <div class="nav-item"><i class="ti ti-message" aria-hidden="true"></i>Chat</div>
+        <div class="nav-item"><i class="ti ti-bell" aria-hidden="true"></i>Alerts</div>
+        <div class="nav-item"><i class="ti ti-user" aria-hidden="true"></i>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Bids -->
+  <div class="phone">
+    <div class="screen-label">view bids — client</div>
+    <div class="screen">
+      <div class="status-bar"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+      <div class="topbar">
+        <i class="ti ti-arrow-left" style="font-size:16px;color:var(--text-secondary)" aria-hidden="true"></i>
+        <div><div class="topbar-title">Bids · Logo for my cafe</div></div>
+      </div>
+      <div style="font-size:10px;color:var(--text-muted);margin-bottom:4px">4 freelancers bid on this gig</div>
+      <div class="gig-card" style="border-left:2.5px solid #7F77DD;border-radius:0 8px 8px 0">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+          <div class="avatar" style="width:22px;height:22px;font-size:9px">S</div>
+          <span style="font-size:11px;font-weight:500;color:var(--text-primary)">Sameera</span>
+          <span style="font-size:10px;color:var(--text-muted)">⭐ 4.9</span>
+        </div>
+        <div style="font-size:10px;color:var(--text-secondary);">"I'll deliver 3 concepts in 2 days."</div>
+        <div style="display:flex;justify-content:space-between;margin-top:5px;align-items:center">
+          <span style="font-size:11px;font-weight:500;color:#085041">₹950 · 2 days</span>
+          <span style="font-size:10px;background:#E1F5EE;color:#085041;padding:2px 8px;border-radius:99px">Accept</span>
+        </div>
+      </div>
+      <div class="gig-card">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+          <div class="avatar teal" style="width:22px;height:22px;font-size:9px">P</div>
+          <span style="font-size:11px;font-weight:500;color:var(--text-primary)">Priya</span>
+          <span style="font-size:10px;color:var(--text-muted)">⭐ 4.7</span>
+        </div>
+        <div style="font-size:10px;color:var(--text-secondary)">"Portfolio: behance.net/priya"</div>
+        <div style="display:flex;justify-content:space-between;margin-top:5px;align-items:center">
+          <span style="font-size:11px;font-weight:500;color:#085041">₹1,100 · 3 days</span>
+          <span style="font-size:10px;background:#E1F5EE;color:#085041;padding:2px 8px;border-radius:99px">Accept</span>
+        </div>
+      </div>
+      <div class="gig-card" style="opacity:.6">
+        <div style="display:flex;align-items:center;gap:6px"><div class="avatar" style="width:22px;height:22px;font-size:9px">A</div><span style="font-size:11px;font-weight:500;color:var(--text-primary)">Aarav</span></div>
+        <div style="display:flex;justify-content:space-between;margin-top:5px"><span style="font-size:11px;font-weight:500;color:#085041">₹800 · 4 days</span><span style="font-size:10px;background:#E1F5EE;color:#085041;padding:2px 8px;border-radius:99px">Accept</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div class="phone">
+    <div class="screen-label">chat — real-time</div>
+    <div class="screen">
+      <div class="status-bar"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+      <div class="topbar">
+        <i class="ti ti-arrow-left" style="font-size:16px;color:var(--text-secondary)" aria-hidden="true"></i>
+        <div class="avatar" style="width:24px;height:24px;font-size:9px">R</div>
+        <div><div class="topbar-title" style="font-size:12px">Ravi Kumar</div><div class="topbar-sub">Logo for my cafe · ₹950 held</div></div>
+      </div>
+      <div style="border:0.5px solid var(--border);border-radius:99px;background:#E1F5EE;color:#085041;font-size:9px;padding:3px 10px;text-align:center">Payment ₹950 held in escrow</div>
+      <div class="msgs">
+        <div class="msg-bubble theirs">Hi! When can you start?</div>
+        <div style="font-size:8px;color:var(--text-muted)">10:02 · ✓✓</div>
+        <div class="msg-bubble mine">Starting now! I'll share concepts by tomorrow evening.</div>
+        <div style="font-size:8px;color:var(--text-muted);text-align:right">10:05 · ✓✓</div>
+        <div class="msg-bubble theirs">Sounds good. Earthy tones please.</div>
+        <div style="font-size:8px;color:var(--text-muted)">10:08 · ✓</div>
+      </div>
+      <div class="input-bar">
+        <i class="ti ti-photo" style="font-size:18px;color:var(--text-muted)" aria-hidden="true"></i>
+        <div class="input-stub">Message...</div>
+        <i class="ti ti-send" style="font-size:18px;color:#3C3489" aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile -->
+  <div class="phone">
+    <div class="screen-label">public profile — freelancer</div>
+    <div class="screen">
+      <div class="status-bar"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+      <div class="topbar">
+        <i class="ti ti-arrow-left" style="font-size:16px;color:var(--text-secondary)" aria-hidden="true"></i>
+        <div class="topbar-title">Profile</div>
+      </div>
+      <div style="text-align:center;padding:4px 0 8px">
+        <div style="width:48px;height:48px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;color:#3C3489;margin:0 auto 5px">S</div>
+        <div style="font-size:13px;font-weight:500;color:var(--text-primary)">Sameera Acharya</div>
+        <div style="font-size:10px;color:var(--text-muted)">UI Designer · ⭐ 4.9 (12 reviews)</div>
+      </div>
+      <div class="divider-row"></div>
+      <div style="font-size:10px;color:var(--text-secondary);line-height:1.5;margin-bottom:4px">Final-year ISE student. Specialise in brand identity, logos, and UI mockups.</div>
+      <div class="section-head">Skills</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        <span class="chip purple">Figma</span><span class="chip purple">Logo design</span><span class="chip purple">Branding</span><span class="chip purple">Illustrator</span>
+      </div>
+      <div class="divider-row"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <div style="font-size:10px;color:var(--text-muted);text-align:center">Gigs done<br><span style="font-size:14px;font-weight:500;color:var(--text-primary)">12</span></div>
+        <div style="font-size:10px;color:var(--text-muted);text-align:center">Rate<br><span style="font-size:14px;font-weight:500;color:var(--text-primary)">₹250/hr</span></div>
+      </div>
+      <a href="https://behance.net" style="text-align:center;font-size:10px;color:#3C3489;text-decoration:none;display:block;margin-top:4px"><i class="ti ti-external-link" style="font-size:11px" aria-hidden="true"></i> behance.net/sameera</a>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ENDPOINTS -->
+<div id="endpoints" class="panel">
+<div class="ep-grid">
+  <div class="ep-card"><div class="ep-route"><span class="method POST">POST</span>/auth/verify</div><div class="ep-desc">Verify Firebase ID token → issue app JWT. Sets role on first login.</div><div class="ep-who">Owner: Sameera · Called on OTP success</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method PUT">PUT</span>/auth/profile</div><div class="ep-desc">Save name, avatar, skills, rate during onboarding profile setup.</div><div class="ep-who">Owner: Sameera</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method POST">POST</span>/gigs</div><div class="ep-desc">Client creates a gig. Body: title, desc, category, budget_min, budget_max, deadline_days.</div><div class="ep-who">Owner: Sameera</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method GET">GET</span>/gigs</div><div class="ep-desc">Paginated gig list. Query params: category, search, page, limit. Returns open gigs only.</div><div class="ep-who">Owner: Sameera · Freelancer home screen</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method GET">GET</span>/gigs/{id}</div><div class="ep-desc">Full gig detail + client profile preview + bid count for the gig detail screen.</div><div class="ep-who">Owner: Sameera</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method DELETE">DELETE</span>/gigs/{id}</div><div class="ep-desc">Client deletes a draft or open gig. Blocked if a bid is already accepted.</div><div class="ep-who">Owner: Sameera</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method POST">POST</span>/bids</div><div class="ep-desc">Freelancer submits a bid. Body: gig_id, proposed_price, cover_note, delivery_days. One per freelancer per gig.</div><div class="ep-who">Owner: Sameera</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method GET">GET</span>/bids/gig/{gig_id}</div><div class="ep-desc">Client sees all bids on their gig with freelancer profile previews.</div><div class="ep-who">Owner: Sameera · View bids screen</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method GET">GET</span>/bids/my</div><div class="ep-desc">Freelancer's own bids — pending, accepted, rejected. Status chips per bid.</div><div class="ep-who">Owner: Sameera · My bids screen</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method PUT">PUT</span>/bids/{id}/accept</div><div class="ep-desc">Client accepts a bid. Locks gig, rejects other bids. Triggers Razorpay order creation.</div><div class="ep-who">Owner: Sameera · Fires payment + FCM notification</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method POST">POST</span>/payments/create-order</div><div class="ep-desc">Creates Razorpay order for the accepted bid amount. Returns order_id to open SDK checkout.</div><div class="ep-who">Owner: Sameera</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method POST">POST</span>/payments/webhook</div><div class="ep-desc">Razorpay webhook — verifies signature, sets escrow_status="held" in DB on success.</div><div class="ep-who">Owner: Sameera · Razorpay calls this</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method POST">POST</span>/payments/release</div><div class="ep-desc">Client calls after "Mark Complete". Triggers Razorpay Route: 90% to freelancer, 10% to platform.</div><div class="ep-who">Owner: Sameera · Triggers Pranav's FCM notification</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method GET">GET</span>/messages/{room_id}</div><div class="ep-desc">Load chat history for a room (accepted bid pair). Paginated, newest first.</div><div class="ep-who">Owner: Pranav</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method GET">GET</span>/ws/chat/{room_id}</div><div class="ep-desc">WebSocket endpoint. Upgrade HTTP → WS. Auth via JWT query param. Broadcasts to room only.</div><div class="ep-who">Owner: Pranav · Real-time chat</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method GET">GET</span>/users/{id}</div><div class="ep-desc">Public profile: name, avatar, bio, skills, rating, completed gig count, portfolio URL.</div><div class="ep-who">Owner: Pranav</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method PUT">PUT</span>/users/me</div><div class="ep-desc">Edit own profile — avatar, bio, skills, hourly rate, portfolio link.</div><div class="ep-who">Owner: Pranav</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method POST">POST</span>/ratings</div><div class="ep-desc">Submit rating after gig completion. Body: gig_id, ratee_id, stars, review_text. One-time only.</div><div class="ep-who">Owner: Pranav · Triggered by gig_status="completed"</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method GET">GET</span>/ratings/user/{id}</div><div class="ep-desc">All reviews for a user — shown on public profile. Average rating computed server-side.</div><div class="ep-who">Owner: Pranav</div></div>
+  <div class="ep-card"><div class="ep-route"><span class="method POST">POST</span>/notifications/register</div><div class="ep-desc">Store FCM token per user on login. Upserts on re-login (token can change).</div><div class="ep-who">Owner: Pranav</div></div>
+</div>
+</div>
+
+<!-- WORKFLOW -->
+<div id="workflow" class="panel">
+
+<div style="font-size:11px;color:var(--text-secondary);margin-bottom:1rem;line-height:1.5">End-to-end flow from posting to payout. Each step shows the screen, API call, and who owns it.</div>
+
+<div style="display:flex;gap:8px;margin-bottom:8px;font-size:11px">
+  <span style="display:inline-flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#EEEDFE;border-left:2.5px solid #7F77DD;display:inline-block"></span> Sameera</span>
+  <span style="display:inline-flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#E1F5EE;border-left:2.5px solid #1D9E75;display:inline-block"></span> Pranav</span>
+  <span style="display:inline-flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#FAEEDA;border-left:2.5px solid #EF9F27;display:inline-block"></span> Both</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+
+  <div style="display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start">
+    <div style="width:28px;height:28px;border-radius:50%;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+    <div style="border-left:2.5px solid #7F77DD;border-radius:0 8px 8px 0;background:var(--surface-2);border:0.5px solid var(--border);border-left:2.5px solid #7F77DD;padding:8px 12px">
+      <div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:3px">Client signs up + posts a gig</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">OTP screen → role picker → profile setup → Post Gig form</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap"><span style="font-family:var(--font-mono);font-size:10px;background:#EEEDFE;color:#3C3489;padding:2px 7px;border-radius:4px">POST /auth/verify</span><span style="font-family:var(--font-mono);font-size:10px;background:#EEEDFE;color:#3C3489;padding:2px 7px;border-radius:4px">POST /gigs</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start">
+    <div style="width:28px;height:28px;border-radius:50%;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+    <div style="border-left:2.5px solid #7F77DD;border-radius:0 8px 8px 0;background:var(--surface-2);border:0.5px solid var(--border);border-left:2.5px solid #7F77DD;padding:8px 12px">
+      <div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:3px">Freelancer browses + submits a bid</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">Browse Gigs → Gig Detail → Submit Bid bottom sheet</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap"><span style="font-family:var(--font-mono);font-size:10px;background:#EEEDFE;color:#3C3489;padding:2px 7px;border-radius:4px">GET /gigs</span><span style="font-family:var(--font-mono);font-size:10px;background:#EEEDFE;color:#3C3489;padding:2px 7px;border-radius:4px">GET /gigs/{id}</span><span style="font-family:var(--font-mono);font-size:10px;background:#EEEDFE;color:#3C3489;padding:2px 7px;border-radius:4px">POST /bids</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start">
+    <div style="width:28px;height:28px;border-radius:50%;background:#E1F5EE;color:#085041;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+    <div style="border-left:2.5px solid #1D9E75;border-radius:0 8px 8px 0;background:var(--surface-2);border:0.5px solid var(--border);border-left:2.5px solid #1D9E75;padding:8px 12px">
+      <div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:3px">Client gets push notification → views bids</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">FCM push "New bid received" deep-links to View Bids screen</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap"><span style="font-family:var(--font-mono);font-size:10px;background:#E1F5EE;color:#085041;padding:2px 7px;border-radius:4px">FCM trigger (Pranav)</span><span style="font-family:var(--font-mono);font-size:10px;background:#EEEDFE;color:#3C3489;padding:2px 7px;border-radius:4px">GET /bids/gig/{id}</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start">
+    <div style="width:28px;height:28px;border-radius:50%;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
+    <div style="border-left:2.5px solid #7F77DD;border-radius:0 8px 8px 0;background:var(--surface-2);border:0.5px solid var(--border);border-left:2.5px solid #7F77DD;padding:8px 12px">
+      <div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:3px">Client accepts bid → pays via Razorpay</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">Accept bid → Razorpay SDK checkout → webhook confirms → escrow_status="held"</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap"><span style="font-family:var(--font-mono);font-size:10px;background:#EEEDFE;color:#3C3489;padding:2px 7px;border-radius:4px">PUT /bids/{id}/accept</span><span style="font-family:var(--font-mono);font-size:10px;background:#EEEDFE;color:#3C3489;padding:2px 7px;border-radius:4px">POST /payments/create-order</span><span style="font-family:var(--font-mono);font-size:10px;background:#EEEDFE;color:#3C3489;padding:2px 7px;border-radius:4px">POST /payments/webhook</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start">
+    <div style="width:28px;height:28px;border-radius:50%;background:#E1F5EE;color:#085041;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">5</div>
+    <div style="border-left:2.5px solid #1D9E75;border-radius:0 8px 8px 0;background:var(--surface-2);border:0.5px solid var(--border);border-left:2.5px solid #1D9E75;padding:8px 12px">
+      <div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:3px">Chat unlocks → both coordinate</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">WebSocket room created for the accepted bid pair. FCM push "Bid accepted" to freelancer.</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap"><span style="font-family:var(--font-mono);font-size:10px;background:#E1F5EE;color:#085041;padding:2px 7px;border-radius:4px">WS /ws/chat/{room_id}</span><span style="font-family:var(--font-mono);font-size:10px;background:#E1F5EE;color:#085041;padding:2px 7px;border-radius:4px">GET /messages/{room_id}</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start">
+    <div style="width:28px;height:28px;border-radius:50%;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">6</div>
+    <div style="border-left:2.5px solid #7F77DD;border-radius:0 8px 8px 0;background:var(--surface-2);border:0.5px solid var(--border);border-left:2.5px solid #7F77DD;padding:8px 12px">
+      <div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:3px">Client marks complete → payout released</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">"Mark Complete" button in chat → Razorpay Route splits: 90% freelancer, 10% platform. gig_status="completed".</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap"><span style="font-family:var(--font-mono);font-size:10px;background:#EEEDFE;color:#3C3489;padding:2px 7px;border-radius:4px">POST /payments/release</span><span style="font-family:var(--font-mono);font-size:10px;background:#E1F5EE;color:#085041;padding:2px 7px;border-radius:4px">FCM "Payment released"</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start">
+    <div style="width:28px;height:28px;border-radius:50%;background:#E1F5EE;color:#085041;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">7</div>
+    <div style="border-left:2.5px solid #1D9E75;border-radius:0 8px 8px 0;background:var(--surface-2);border:0.5px solid var(--border);border-left:2.5px solid #1D9E75;padding:8px 12px">
+      <div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:3px">Both rate each other</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px">Rate & Review screen triggered by gig_status="completed". Stars + text. Updates avg rating on both profiles.</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap"><span style="font-family:var(--font-mono);font-size:10px;background:#E1F5EE;color:#085041;padding:2px 7px;border-radius:4px">POST /ratings</span><span style="font-family:var(--font-mono);font-size:10px;background:#E1F5EE;color:#085041;padding:2px 7px;border-radius:4px">GET /ratings/user/{id}</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+</div>
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
